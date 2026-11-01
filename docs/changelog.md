@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- An art pack for the appearance mod's script: set art under `critters.lst` names, with `table/` entries for
+  distributions to build in. No longer installs on its own.
+
 ## Version 2.11
 
 Updated Italian translation.

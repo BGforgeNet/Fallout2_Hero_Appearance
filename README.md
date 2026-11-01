@@ -14,14 +14,20 @@ This is a collection of additional **player** character models for Fallout 2 and
 
 **Notes:**
 
-- You can use it with [Unofficial Patch, updated](https://github.com/BGforgeNet/Fallout2_Unofficial_Patch), other modifications or vanilla game.
+- This is an art pack for the appearance mod's script, which picks the art by the armor worn. A distribution such as
+  RPU ships the script and builds the pack in.
 - [Canon](#canon) sets are **already included** into [Restoration Project, updated](https://github.com/BGforgeNet/Fallout2_Restoration_Project). If you use RPU, you **do not need** to download them separately.
 - The sets are not guaranteed to be complete.
 
 ## Installation
 
-- Ensure that [sfall](https://github.com/sfall-team/sfall) is installed and `EnableHeroAppearanceMod=1` is set in `ddraw.ini`.
-- After that, simply download the [latest release](https://github.com/BGforgeNet/Fallout2_Hero_Appearance/releases/latest) and extract it into game directory.
+For distributions. To include the pack:
+
+- Append `table/critters.lst` to the distribution's `art/critters/critters.lst`. The set art uses those names.
+- Add the sections of `table/appearance.ini` to the distribution's appearance table.
+- Ship `mods/hero_appearance.dat` (the set art) and `appearance/<set>.dat` (the sets of the new game selection
+  screen) from the [latest release](https://github.com/BGforgeNet/Fallout2_Hero_Appearance/releases/latest).
+- The selection screen is sfall's: it needs `EnableHeroAppearanceMod=1` in `ddraw.ini`.
 
 ## Contents
 
