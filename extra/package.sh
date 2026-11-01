@@ -34,17 +34,35 @@ zip="${MOD_NAME}_${version}.zip"
 zip_non_canon="${MOD_NAME}_non_canon_${version}.zip"
 non_canon="hfr01s00 hmr03s00"
 
-mkdir -p "$release_dir/appearance"
+stage_dir="$release_dir/stage"
+rm -rf "$stage_dir"
+mkdir -p "$release_dir/appearance" "$release_dir/mods"
+
+# Each set splits in two: its critter art, under critters.lst names, joins one art .dat; the rest (texts, skilldex
+# art, the `_` standing frames sfall's selection screen previews) stays in the set's own appearance/<set>.dat.
 for a_path in "$appearance_dir"/*/; do
     a="$(basename "$a_path")"
+    art_stage="$stage_dir/art_canon"
+    if [[ " $non_canon " == *" $a "* ]]; then
+        art_stage="$stage_dir/art_non_canon"
+    fi
+    set_stage="$stage_dir/sets/$a"
+    mkdir -p "$set_stage" "$art_stage/art/critters"
+    cp -r "$a_path"/. "$set_stage"/
+    if [[ -d "$set_stage/art/critters" ]]; then
+        find "$set_stage/art/critters" -type f ! -name '_*' -exec mv {} "$art_stage/art/critters"/ \;
+    fi
     for lang_path in "$trans_dir"/*/; do
         lang="$(basename "$lang_path")"
         [[ "$lang" == "po" ]] && continue
-        mkdir -p "$a_path/text/$lang/game"
-        cp "$trans_dir/$lang/$a"/* "$a_path/text/$lang/game"/
+        mkdir -p "$set_stage/text/$lang/game"
+        cp "$trans_dir/$lang/$a"/* "$set_stage/text/$lang/game"/
     done
-    "$DAT3" a -c "$DAT3_LEVEL" -C "$a_path" "$release_dir/appearance/$a.dat" '*'
+    "$DAT3" a -c "$DAT3_LEVEL" -C "$set_stage" "$release_dir/appearance/$a.dat" '*'
 done
+"$DAT3" a -c "$DAT3_LEVEL" -C "$stage_dir/art_canon" "$release_dir/mods/$MOD_NAME.dat" '*'
+"$DAT3" a -c "$DAT3_LEVEL" -C "$stage_dir/art_non_canon" "$release_dir/mods/${MOD_NAME}_non_canon.dat" '*'
+rm -rf "$stage_dir"
 
 cd "$release_dir"
 # .dat files are already compressed: storing them is far faster, deflate gains nothing.
@@ -52,7 +70,9 @@ for a in $non_canon; do
     zip -0 -r "$zip_non_canon" "appearance/$a.dat"
     rm -f "appearance/$a.dat"
 done
+zip -0 -r "$zip_non_canon" "mods/${MOD_NAME}_non_canon.dat"
+rm -f "mods/${MOD_NAME}_non_canon.dat"
 mv "$zip_non_canon" ..
 
-zip -0 -r "$zip" appearance
+zip -0 -r "$zip" appearance mods
 mv "$zip" ..
