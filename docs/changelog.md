@@ -4,6 +4,7 @@
 
 - An art pack for the appearance mod's script: set art under `critters.lst` names, with `table/` entries for
   distributions to build in. No longer installs on its own.
+- Dropped the non-canon sets: Unicorn and Vault Boy.
 
 ## Version 2.11
 

@@ -38,13 +38,6 @@ Main package. Bundled with [RPU](https://github.com/BGforgeNet/Fallout2_Restorat
 - Female: Blonde, Red Haired, Punk Girl.
 - Male: Bald, Long Haired, Black dude, Indian (long haired).
 
-### Non-canon
-
-Humorous value, packaged separately. Requires main package to work.
-
-- Vault Boy
-- Unicorn
-
 ## Bug reports, feature requests
 
 Go to [github issues](https://github.com/BGforgeNet/Fallout2_Hero_Appearance/issues) or [forums](https://forums.bgforge.net/viewforum.php?f=34).

@@ -31,8 +31,6 @@ if [[ -n "${GITHUB_REF-}" ]]; then
     fi
 fi
 zip="${MOD_NAME}_${version}.zip"
-zip_non_canon="${MOD_NAME}_non_canon_${version}.zip"
-non_canon="hfr01s00 hmr03s00"
 
 stage_dir="$release_dir/stage"
 rm -rf "$stage_dir"
@@ -42,10 +40,7 @@ mkdir -p "$release_dir/appearance" "$release_dir/mods"
 # art, the `_` standing frames sfall's selection screen previews) stays in the set's own appearance/<set>.dat.
 for a_path in "$appearance_dir"/*/; do
     a="$(basename "$a_path")"
-    art_stage="$stage_dir/art_canon"
-    if [[ " $non_canon " == *" $a "* ]]; then
-        art_stage="$stage_dir/art_non_canon"
-    fi
+    art_stage="$stage_dir/art"
     set_stage="$stage_dir/sets/$a"
     mkdir -p "$set_stage" "$art_stage/art/critters"
     cp -r "$a_path"/. "$set_stage"/
@@ -60,19 +55,10 @@ for a_path in "$appearance_dir"/*/; do
     done
     "$DAT3" a -c "$DAT3_LEVEL" -C "$set_stage" "$release_dir/appearance/$a.dat" '*'
 done
-"$DAT3" a -c "$DAT3_LEVEL" -C "$stage_dir/art_canon" "$release_dir/mods/$MOD_NAME.dat" '*'
-"$DAT3" a -c "$DAT3_LEVEL" -C "$stage_dir/art_non_canon" "$release_dir/mods/${MOD_NAME}_non_canon.dat" '*'
+"$DAT3" a -c "$DAT3_LEVEL" -C "$stage_dir/art" "$release_dir/mods/$MOD_NAME.dat" '*'
 rm -rf "$stage_dir"
 
 cd "$release_dir"
 # .dat files are already compressed: storing them is far faster, deflate gains nothing.
-for a in $non_canon; do
-    zip -0 -r "$zip_non_canon" "appearance/$a.dat"
-    rm -f "appearance/$a.dat"
-done
-zip -0 -r "$zip_non_canon" "mods/${MOD_NAME}_non_canon.dat"
-rm -f "mods/${MOD_NAME}_non_canon.dat"
-mv "$zip_non_canon" ..
-
 zip -0 -r "$zip" appearance mods
 mv "$zip" ..

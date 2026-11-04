@@ -3,14 +3,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-17-07:25+0000\n"
+"POT-Creation-Date: 2026-11-04-13:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: BGforge/msg2po v.1.4.3\n"
+"X-Generator: BGforge/msg2po v.1.6.0\n"
 
 #: hfr00s00/apprace.msg:100 hmr00s00/apprace.msg:100
 msgid "Race (Default)"
@@ -30,8 +30,8 @@ msgstr ""
 #: hfr00s00/appstyle.msg:101
 msgid ""
 "Unlike most of your fellow tribeswomen, who wear their long hair in a "
-"ponytail, your black hair is square-cut and shoulder length. So what if they"
-" snicker and call you Bucket-Head behind your back?"
+"ponytail, your black hair is square-cut and shoulder length. So what if they "
+"snicker and call you Bucket-Head behind your back?"
 msgstr ""
 
 #: hfr00s01/appstyle.msg:100
@@ -51,8 +51,8 @@ msgstr ""
 
 #: hfr00s02/appstyle.msg:101
 msgid ""
-"Some say your crimson hair indicates that you lack a soul. But when you look"
-" this good, who needs one?"
+"Some say your crimson hair indicates that you lack a soul. But when you look "
+"this good, who needs one?"
 msgstr ""
 
 #: hfr00s03/appstyle.msg:100
@@ -67,25 +67,6 @@ msgid ""
 "used to give this effigy life."
 msgstr ""
 
-#: hfr01s00/apprace.msg:100 hmr03s00/apprace.msg:100
-msgid "Race (Other)"
-msgstr ""
-
-#: hfr01s00/apprace.msg:101 hmr03s00/apprace.msg:101
-msgid "Alternative, non-canon appearances."
-msgstr ""
-
-#: hfr01s00/appstyle.msg:100
-msgid "Style (Unicorn)"
-msgstr ""
-
-#: hfr01s00/appstyle.msg:101
-msgid ""
-"Littlepip, The Stable Dweller. Pip came from an alternative universe from a "
-"place called Equestria, or what remains of it after a series of megaspell "
-"detonations. Being a unicorn, Pip possesses the power of telekinesis."
-msgstr ""
-
 #: hmr00s00/apprace.msg:101
 msgid ""
 "You are the Generic Default Dude. You come from a long line of Generic "
@@ -95,8 +76,7 @@ msgstr ""
 #: hmr00s00/appstyle.msg:101 hmr01s00/appstyle.msg:101
 msgid ""
 "You look like some kind of Generic Default Dude. Everything about your "
-"appearance is Generic and Default--not that there's anything wrong with "
-"that."
+"appearance is Generic and Default--not that there's anything wrong with that."
 msgstr ""
 
 #: hmr00s01/appstyle.msg:100
@@ -106,8 +86,8 @@ msgstr ""
 #: hmr00s01/appstyle.msg:101
 msgid ""
 "Your long flowing locks bounce upon your shoulders as you jog on by. Your "
-"fellow villagers look on in awe as the multifaceted strands of your glorious"
-" mane sparkle in the morning light."
+"fellow villagers look on in awe as the multifaceted strands of your glorious "
+"mane sparkle in the morning light."
 msgstr ""
 
 #: hmr00s02/appstyle.msg:100
@@ -127,8 +107,8 @@ msgstr ""
 
 #: hmr01s00/apprace.msg:101
 msgid ""
-"You are the Generic Default Black Dude. You come from a long line of Generic"
-" Default Black Dudes."
+"You are the Generic Default Black Dude. You come from a long line of Generic "
+"Default Black Dudes."
 msgstr ""
 
 #: hmr02s00/apprace.msg:100
@@ -149,14 +129,4 @@ msgstr ""
 msgid ""
 "Your long tangled hair looks like it hasn't been washed for a long time. "
 "Perhaps, it is exactly so."
-msgstr ""
-
-#: hmr03s00/appstyle.msg:100
-msgid "Style (Vault Boy)"
-msgstr ""
-
-#: hmr03s00/appstyle.msg:101
-msgid ""
-"What a doll that baby. Well, just ducky. You right off wall poster from the "
-"Vault, the living embodiment of Vault-Boy."
 msgstr ""
